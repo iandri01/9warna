@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9warna Advertising – Katalog Produk Detail</title>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  :root {
+    --teal: #5BA99A;
+    --teal-dark: #4A9488;
+    --teal-light: #7BBFB3;
+    --mint-bg: #E8F5F0;
+    --mint-light: #F0FAF7;
+    --white: #FFFFFF;
+    --text-dark: #1A1A1A;
+    --text-mid: #4A4A4A;
+    --text-light: #7A7A7A;
+    --border: #E0E0E0;
+    --bg-light: #F7F7F7;
+    --red: #E53E3E;
+    --yellow: #D69E2E;
+  }
+
+  body { font-family: 'Mulish', sans-serif; background: var(--white); color: var(--text-dark); font-size: 14px; line-height: 1.5; }
+  a { text-decoration: none; color: inherit; }
+
+  /* ── ANNOUNCE ── */
+  .announce-bar { background: var(--mint-bg); text-align: center; padding: 8px 16px; font-size: 13px; color: var(--text-mid); font-weight: 500; }
+
+  /* ── NAV ── */
+  nav { background: var(--teal); padding: 0 16px; position: sticky; top: 0; z-index: 200; }
+  .nav-inner { display: flex; align-items: center; height: 56px; gap: 12px; }
+  .nav-menu-btn { background: none; border: none; cursor: pointer; color: white; font-size: 20px; padding: 4px; display: flex; align-items: center; }
+  .nav-logo { display: flex; align-items: center; gap: 8px; color: white; font-weight: 800; font-size: 16px; letter-spacing: 0.5px; text-transform: uppercase; flex: 1; }
+  .nav-logo .logo-icon { width: 32px; height: 32px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  .nav-cart { width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.5); display: flex; align-items: center; justify-content: center; color: white; font-size: 16px; cursor: pointer; background: none; }
+  .search-bar { padding: 10px 16px; background: var(--white); border-bottom: 1px solid var(--border); }
+  .search-inner { display: flex; align-items: center; background: #F0F0F0; border-radius: 8px; padding: 9px 14px; gap: 8px; }
+  .search-inner input { border: none; background: none; flex: 1; font-family: inherit; font-size: 14px; color: var(--text-mid); outline: none; }
+  .search-inner input::placeholder { color: #ABABAB; }
+
+  /* ── BREADCRUMB ── */
+  .breadcrumb-bar { padding: 10px 16px; font-size: 12px; color: var(--text-light); border-bottom: 1px solid var(--border); }
+  .breadcrumb-bar a { color: var(--teal); }
+  .breadcrumb-bar span { margin: 0 5px; color: #ccc; }
+
+  /* ── PAGE LAYOUT ── */
+  .page-wrap { padding: 0 0 80px; }
+
+  /* ── FILTER SIDEBAR / TOP BAR ── */
+  .filter-top {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    position: sticky; top: 56px; z-index: 100;
+  }
+  .filter-row { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .filter-row::-webkit-scrollbar { display: none; }
+  .filter-chip {
+    display: flex; align-items: center; gap: 5px;
+    border: 1.5px solid var(--border); border-radius: 100px;
+    padding: 6px 14px; font-size: 12px; font-weight: 700;
+    background: white; cursor: pointer; white-space: nowrap;
+    font-family: inherit; color: var(--text-mid);
+    transition: all 0.2s; flex-shrink: 0;
+  }
+  .filter-chip.active, .filter-chip:hover { border-color: var(--teal); color: var(--teal); background: var(--mint-light); }
+  .filter-chip.active { background: var(--teal); color: white; border-color: var(--teal); }
+
+  /* ── FILTER MODAL ── */
+  .filter-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 300; }
+  .filter-overlay.open { display: flex; align-items: flex-end; }
+  .filter-modal {
+    background: white; width: 100%; border-radius: 20px 20px 0 0;
+    padding: 20px 16px 32px; max-height: 80vh; overflow-y: auto;
+    animation: slideUp 0.25s ease;
+  }
+  @keyframes slideUp { from{transform:translateY(100%)} to{transform:translateY(0)} }
+  .filter-modal h3 { font-size: 16px; font-weight: 800; margin-bottom: 16px; }
+  .filter-modal-close { float: right; background: none; border: none; font-size: 22px; cursor: pointer; color: var(--text-light); margin-top: -4px; }
+  .filter-section { margin-bottom: 20px; }
+  .filter-section h4 { font-size: 13px; font-weight: 800; margin-bottom: 10px; color: var(--text-mid); text-transform: uppercase; letter-spacing: 0.5px; }
+  .filter-options { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filter-opt {
+    border: 1.5px solid var(--border); border-radius: 8px;
+    padding: 7px 14px; font-size: 13px; font-weight: 600;
+    cursor: pointer; background: white; font-family: inherit;
+    transition: all 0.15s;
+  }
+  .filter-opt.selected { border-color: var(--teal); background: var(--mint-light); color: var(--teal); }
+  .color-swatch {
+    width: 30px; height: 30px; border-radius: 50%;
+    border: 2px solid var(--border); cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .color-swatch.selected { border-color: var(--teal); transform: scale(1.15); }
+  .filter-modal-btns { display: flex; gap: 10px; margin-top: 20px; }
+  .btn-reset { flex: 1; border: 1.5px solid var(--border); background: white; border-radius: 100px; padding: 11px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .btn-apply { flex: 2; background: var(--teal); color: white; border: none; border-radius: 100px; padding: 11px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; }
+
+  /* ── SECTION HEADING ── */
+  .section-heading { padding: 20px 16px 0; }
+  .section-heading h2 { font-size: 18px; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+  .section-heading p { font-size: 13px; color: var(--text-light); margin-top: 5px; }
+  .product-count-bar { padding: 10px 16px; font-size: 12px; color: var(--text-light); }
+
+  /* ── PRODUCT GRID ── */
+  .products-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 12px; padding: 8px 16px 16px;
+  }
+  .product-card {
+    background: white; border-radius: 10px;
+    overflow: hidden; border: 1px solid var(--border);
+    cursor: pointer; transition: box-shadow 0.2s;
+  }
+  .product-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+  .product-img-wrap {
+    width: 100%; aspect-ratio: 1;
+    background: #F8F8F8;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 38px; position: relative; overflow: hidden;
+  }
+  .product-badge {
+    position: absolute; top: 6px; left: 6px;
+    background: var(--teal); color: white;
+    font-size: 9px; font-weight: 800; padding: 2px 7px;
+    border-radius: 100px; letter-spacing: 0.3px;
+  }
+  .box-badge {
+    position: absolute; top: 6px; right: 6px;
+    background: #F6AD55; color: white;
+    font-size: 9px; font-weight: 800; padding: 2px 7px;
+    border-radius: 100px;
+  }
+  .product-info { padding: 8px 10px 10px; }
+  .product-code { font-size: 10px; color: var(--text-light); font-weight: 700; letter-spacing: 0.5px; }
+  .product-name { font-size: 12px; color: var(--text-dark); font-weight: 700; line-height: 1.35; margin: 2px 0 4px; }
+  .product-price { font-size: 11px; color: var(--text-mid); margin-bottom: 6px; }
+  .product-price strong { color: var(--teal); font-size: 12px; }
+  .color-dots { display: flex; gap: 4px; margin-bottom: 7px; flex-wrap: wrap; }
+  .color-dot { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid rgba(0,0,0,0.12); }
+  .btn-quote {
+    display: block; width: 100%;
+    background: var(--teal); color: white;
+    border: none; border-radius: 100px;
+    padding: 7px 8px; font-size: 11px; font-weight: 700;
+    cursor: pointer; text-align: center; font-family: inherit;
+    transition: background 0.2s;
+  }
+  .btn-quote:hover { background: var(--teal-dark); }
+
+  /* ── PRODUCT DETAIL MODAL ── */
+  .detail-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 400; overflow-y: auto; }
+  .detail-overlay.open { display: block; }
+  .detail-modal {
+    background: white; min-height: 100vh;
+    animation: fadeIn 0.2s ease;
+  }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+  .detail-nav {
+    background: var(--teal); padding: 0 16px;
+    display: flex; align-items: center; height: 52px; gap: 12px;
+    position: sticky; top: 0; z-index: 10;
+  }
+  .btn-back { background: none; border: none; color: white; font-size: 22px; cursor: pointer; padding: 4px; }
+  .detail-nav-title { color: white; font-weight: 800; font-size: 14px; flex: 1; }
+  .detail-nav-wa { background: rgba(255,255,255,0.2); color: white; border: none; border-radius: 100px; padding: 6px 14px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; }
+
+  /* Image gallery */
+  .detail-img-main {
+    width: 100%; aspect-ratio: 1;
+    background: #F8F8F8;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 80px; position: relative; overflow: hidden;
+  }
+  .detail-img-thumbs {
+    display: flex; gap: 8px; padding: 10px 16px;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .detail-img-thumbs::-webkit-scrollbar { display: none; }
+  .thumb {
+    width: 56px; height: 56px; flex-shrink: 0;
+    border-radius: 8px; border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; background: #F8F8F8; cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .thumb.active { border-color: var(--teal); }
+
+  /* Detail info */
+  .detail-info { padding: 16px; }
+  .detail-code { font-size: 11px; color: var(--text-light); font-weight: 700; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .detail-name { font-size: 18px; font-weight: 800; line-height: 1.3; margin-bottom: 6px; }
+  .detail-min { display: inline-flex; align-items: center; gap: 5px; background: var(--mint-bg); color: var(--teal); font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 100px; margin-bottom: 12px; }
+  .detail-desc { font-size: 13px; color: var(--text-light); line-height: 1.6; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+
+  /* Spec list */
+  .spec-list { margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+  .spec-row { display: flex; gap: 8px; padding: 5px 0; font-size: 13px; }
+  .spec-label { color: var(--text-light); min-width: 80px; font-weight: 600; }
+  .spec-val { color: var(--text-dark); font-weight: 700; }
+
+  /* Color selector */
+  .selector-section { margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+  .selector-title { font-size: 13px; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; }
+  .selector-title span { color: var(--teal); font-size: 12px; font-weight: 700; }
+  .color-selector { display: flex; gap: 8px; flex-wrap: wrap; }
+  .color-btn {
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+    cursor: pointer;
+  }
+  .color-circle {
+    width: 32px; height: 32px; border-radius: 50%;
+    border: 2px solid rgba(0,0,0,0.1);
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .color-btn.active .color-circle { border-color: var(--teal); border-width: 3px; transform: scale(1.1); }
+  .color-btn span { font-size: 10px; font-weight: 700; color: var(--text-light); }
+
+  /* Price table */
+  .price-section { margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+  .price-section h4 { font-size: 14px; font-weight: 800; margin-bottom: 12px; }
+  .price-method { margin-bottom: 12px; background: var(--bg-light); border-radius: 10px; overflow: hidden; }
+  .price-method-head {
+    padding: 10px 14px; font-size: 13px; font-weight: 800;
+    background: var(--mint-bg); color: var(--teal);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .price-rows { padding: 4px 0; }
+  .price-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 7px 14px; border-bottom: 1px solid rgba(0,0,0,0.04);
+  }
+  .price-row:last-child { border-bottom: none; }
+  .price-row-label { font-size: 12px; color: var(--text-mid); font-weight: 600; }
+  .price-row-val { font-size: 13px; font-weight: 800; color: var(--text-dark); }
+  .price-row-val em { font-style: normal; color: var(--teal); }
+
+  /* Custom box */
+  .box-section { margin-bottom: 16px; }
+  .box-section h4 { font-size: 14px; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .box-toggle { display: flex; gap: 8px; margin-bottom: 12px; }
+  .box-toggle-btn {
+    flex: 1; padding: 9px 8px; border-radius: 8px;
+    border: 1.5px solid var(--border); background: white;
+    font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+    text-align: center; transition: all 0.15s;
+  }
+  .box-toggle-btn.active { border-color: var(--teal); background: var(--mint-light); color: var(--teal); }
+  .box-options { display: flex; flex-direction: column; gap: 8px; }
+  .box-opt {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 14px; border: 1.5px solid var(--border);
+    border-radius: 10px; cursor: pointer; transition: all 0.15s;
+  }
+  .box-opt.selected { border-color: var(--teal); background: var(--mint-light); }
+  .box-opt-left { display: flex; align-items: center; gap: 10px; }
+  .box-opt-icon { font-size: 22px; }
+  .box-opt-name { font-size: 13px; font-weight: 700; }
+  .box-opt-desc { font-size: 11px; color: var(--text-light); }
+  .box-opt-price { font-size: 14px; font-weight: 800; color: var(--teal); }
+  .box-size-note { font-size: 11px; color: var(--text-light); margin-top: 8px; padding: 8px 12px; background: var(--bg-light); border-radius: 8px; }
+
+  /* Notes */
+  .notes-section { background: #FFF9F0; border: 1px solid #F6E0B0; border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; }
+  .notes-section h5 { font-size: 12px; font-weight: 800; color: #B7791F; margin-bottom: 6px; }
+  .notes-section ul { padding-left: 16px; }
+  .notes-section li { font-size: 12px; color: #7A5C1A; line-height: 1.6; }
+
+  /* CTA sticky */
+  .cta-sticky {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: white; padding: 12px 16px;
+    border-top: 1px solid var(--border); z-index: 500;
+    display: flex; gap: 10px;
+  }
+  .btn-add-quote {
+    flex: 1; background: var(--teal); color: white;
+    border: none; border-radius: 100px; padding: 13px;
+    font-size: 14px; font-weight: 800; cursor: pointer; font-family: inherit;
+  }
+  .btn-wa-order {
+    flex: 1; background: #25D366; color: white;
+    border: none; border-radius: 100px; padding: 13px;
+    font-size: 14px; font-weight: 800; cursor: pointer; font-family: inherit;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+
+  /* ── WA FLOAT ── */
+  .wa-float-btn {
+    position: fixed; bottom: 80px; right: 0;
+    background: var(--teal); color: white;
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 14px 10px 12px; border-radius: 8px 0 0 8px;
+    font-size: 12px; font-weight: 700; text-decoration: none; z-index: 99;
+    box-shadow: -3px 3px 12px rgba(0,0,0,0.15);
+  }
+  .wa-icon-circle { width: 28px; height: 28px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+
+  /* ── SECTION TABS ── */
+  .section-tabs { display: flex; gap: 20px; padding: 12px 16px 0; border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
+  .section-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn { font-size: 13px; font-weight: 700; color: var(--text-light); background: none; border: none; border-bottom: 2px solid transparent; padding: 8px 0; cursor: pointer; white-space: nowrap; transition: color 0.2s; }
+  .tab-btn.active { color: var(--text-dark); border-bottom-color: var(--text-dark); }
+
+  /* EMPTY STATE */
+  .empty-state { text-align: center; padding: 40px 20px; color: var(--text-light); font-size: 13px; }
+  .empty-state .empty-icon { font-size: 40px; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCE -->
+<div class="announce-bar">Gratis Ongkos Kirim untuk Pemesanan Souvenir Custom 🎁</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <button class="nav-menu-btn">☰</button>
+    <a href="9warna.html" class="nav-logo">
+      <div class="logo-icon">🎨</div>
+      <span>9warna</span>
+    </a>
+    <button class="nav-cart">🛒</button>
+  </div>
+</nav>
+
+<!-- SEARCH -->
+<div class="search-bar">
+  <div class="search-inner">
+    <span>🔍</span>
+    <input type="text" placeholder="Cari souvenir custom...">
+  </div>
+</div>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb-bar">
+  <a href="9warna.html">Home</a><span>/</span>
+  <a href="9warna.html">Koleksi</a><span>/</span>
+  Semua Produk
+</div>
+
+<div class="page-wrap">
+
+  <!-- SECTION HEADING -->
+  <div class="section-heading">
+    <h2>Semua Produk Custom</h2>
+    <p>Pilih produk, sesuaikan warna & teknik cetak, tambahkan custom box.</p>
+  </div>
+
+  <!-- FILTER BAR -->
+  <div class="filter-top">
+    <div class="filter-row">
+      <button class="filter-chip" onclick="openFilter()">⚙️ Filter</button>
+      <!-- Category -->
+      <button class="filter-chip active" onclick="setCatFilter('all',this)">Semua</button>
+      <button class="filter-chip" onclick="setCatFilter('drinkware',this)">Drinkware</button>
+      <button class="filter-chip" onclick="setCatFilter('apparel',this)">Apparel</button>
+      <button class="filter-chip" onclick="setCatFilter('tas',this)">Tas & Bag</button>
+      <button class="filter-chip" onclick="setCatFilter('aksesoris',this)">Aksesoris</button>
+    </div>
+  </div>
+
+  <div class="product-count-bar" id="productCount">22 produk</div>
+
+  <!-- PRODUCTS GRID -->
+  <div class="products-grid" id="mainGrid"></div>
+
+</div><!-- end page-wrap -->
+
+<!-- FILTER MODAL -->
+<div class="filter-overlay" id="filterOverlay" onclick="closeFilterOutside(event)">
+  <div class="filter-modal">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+      <h3>Filter Produk</h3>
+      <button class="filter-modal-close" onclick="closeFilter()">×</button>
+    </div>
+
+    <div class="filter-section">
+      <h4>Warna Produk</h4>
+      <div class="filter-options" id="filterColors">
+        <button class="filter-opt" data-color="putih" onclick="toggleFilter(this,'color')">Putih</button>
+        <button class="filter-opt" data-color="hitam" onclick="toggleFilter(this,'color')">Hitam</button>
+        <button class="filter-opt" data-color="merah" onclick="toggleFilter(this,'color')">Merah</button>
+        <button class="filter-opt" data-color="orange" onclick="toggleFilter(this,'color')">Orange</button>
+        <button class="filter-opt" data-color="hijau" onclick="toggleFilter(this,'color')">Hijau</button>
+        <button class="filter-opt" data-color="ungu" onclick="toggleFilter(this,'color')">Ungu</button>
+        <button class="filter-opt" data-color="pink" onclick="toggleFilter(this,'color')">Pink</button>
+      </div>
+    </div>
+
+    <div class="filter-section">
+      <h4>Rentang Harga (per pcs)</h4>
+      <div class="filter-options">
+        <button class="filter-opt" data-price="0-30000" onclick="toggleFilter(this,'price')">Dibawah 30rb</button>
+        <button class="filter-opt" data-price="30000-60000" onclick="toggleFilter(this,'price')">30rb – 60rb</button>
+        <button class="filter-opt" data-price="60000-100000" onclick="toggleFilter(this,'price')">60rb – 100rb</button>
+        <button class="filter-opt" data-price="100000-999999" onclick="toggleFilter(this,'price')">Diatas 100rb</button>
+      </div>
+    </div>
+
+    <div class="filter-section">
+      <h4>Custom Box</h4>
+      <div class="filter-options">
+        <button class="filter-opt" data-box="yes" onclick="toggleFilter(this,'box')">Ada Custom Box</button>
+        <button class="filter-opt" data-box="no" onclick="toggleFilter(this,'box')">Tanpa Box</button>
+      </div>
+    </div>
+
+    <div class="filter-modal-btns">
+      <button class="btn-reset" onclick="resetFilter()">Reset</button>
+      <button class="btn-apply" onclick="applyFilter()">Terapkan Filter</button>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT DETAIL MODAL -->
+<div class="detail-overlay" id="detailOverlay">
+  <div class="detail-modal" id="detailModal">
+    <!-- filled by JS -->
+  </div>
+</div>
+
+<!-- WA FLOAT -->
+<a href="https://wa.me/628979797669?text=Halo%209warna%2C%20saya%20mau%20tanya%20souvenir%20custom" target="_blank" class="wa-float-btn">
+  <div class="wa-icon-circle">💬</div>
+  <span>One-On-One Service</span>
+</a>
+
+<script>
+// ══════════════════════════════════════════════
+//  DATA PRODUK — tambah produk baru di sini
+// ══════════════════════════════════════════════
+const COLOR_MAP = {
+  'putih':  '#FFFFFF',
+  'hitam':  '#1A1A1A',
+  'merah':  '#E53E3E',
+  'orange': '#ED8936',
+  'hijau':  '#38A169',
+  'ungu':   '#805AD5',
+  'pink':   '#F687B3',
+  'biru':   '#3182CE',
+  'kuning': '#D69E2E',
+  'abu':    '#A0AEC0',
+};
+
+const PRODUCTS = [
+  // ══════════ CUSTOM MUG ══════════
+  {
+    id: 'CMG-01', category: 'drinkware',
+    productName: 'Custom Mug', variantName: 'Mug Keramik Klasik',
+    bahan: 'Keramik', ukuran: '5 x 7 cm, Ø6 cm', berat: '300 gr',
+    minOrder: 24, icon: '☕',
+    warna: ['putih','hitam'],
+    notes: ['Tanpa tutup','Motif bunga-bunga di body'],
+    hasBox: true,
+    harga: {
+      'Sablon 1 Sisi': { '1 Warna': 14000, '2 Warna': 16000 },
+      'Sablon 2 Sisi': { '1 Warna': 18000, '2 Warna': 20000 },
+      'Printing UV':   { '1 Sisi':  22000, '2 Sisi':  32000 },
+    },
+    customBox: {
+      ukuranBox: '5 x 8 x 7 cm',
+      opsi: [
+        { nama: 'Tanpa Box',           icon: '📦', harga: 0,    desc: '' },
+        { nama: 'Box Putih/Hitam',     icon: '🗃️', harga: 2000, desc: 'Polos putih atau hitam' },
+        { nama: 'Box Custom Warna Polos', icon: '🎨', harga: 3000, desc: 'Satu warna sesuai pilihan' },
+        { nama: 'Box Custom Design Gambar', icon: '🖼️', harga: 4000, desc: 'Full custom artwork' },
+      ]
+    }
+  },
+  {
+    id: 'CMG-02', category: 'drinkware',
+    productName: 'Custom Mug', variantName: 'Mug Melamin',
+    bahan: 'Melamin', ukuran: '5 x 7 cm, Ø6 cm', berat: '300 gr',
+    minOrder: 24, icon: '☕',
+    warna: ['putih','hitam','orange','hijau'],
+    notes: ['Tanpa tutup','Ada logo merk pabrik di bawah'],
+    hasBox: true,
+    harga: {
+      'Sablon 1 Sisi': { '1 Warna': 24000, '2 Warna': 26000 },
+      'Sablon 2 Sisi': { '1 Warna': 28000, '2 Warna': 30000 },
+      'Printing UV':   { '1 Sisi':  34000, '2 Sisi':  44000 },
+    },
+    customBox: {
+      ukuranBox: '5 x 8 x 7 cm',
+      opsi: [
+        { nama: 'Tanpa Box',           icon: '📦', harga: 0,    desc: '' },
+        { nama: 'Box Putih/Hitam',     icon: '🗃️', harga: 2000, desc: 'Polos putih atau hitam' },
+        { nama: 'Box Custom Warna Polos', icon: '🎨', harga: 3000, desc: 'Satu warna sesuai pilihan' },
+        { nama: 'Box Custom Design Gambar', icon: '🖼️', harga: 4000, desc: 'Full custom artwork' },
+      ]
+    }
+  },
+  {
+    id: 'CMG-03', category: 'drinkware',
+    productName: 'Custom Mug', variantName: 'Mug Akrilik + Tutup',
+    bahan: 'Akrilik + Tutup', ukuran: '10 x 2 x 7 cm, Ø6 cm', berat: '300 gr',
+    minOrder: 24, icon: '☕',
+    warna: ['putih','hitam','orange','hijau'],
+    notes: ['Tutup transparan','Ada logo merk pabrik di bawah pegangan'],
+    hasBox: true,
+    harga: {
+      'Sablon 1 Sisi': { '1 Warna': 44000, '2 Warna': 46000 },
+      'Sablon 2 Sisi': { '1 Warna': 48000, '2 Warna': 50000 },
+      'Printing UV':   { '1 Sisi':  44000, '2 Sisi':  54000 },
+    },
+    customBox: {
+      ukuranBox: '5 x 8 x 7 cm',
+      opsi: [
+        { nama: 'Tanpa Box',           icon: '📦', harga: 0,    desc: '' },
+        { nama: 'Box Putih/Hitam',     icon: '🗃️', harga: 2000, desc: 'Polos putih atau hitam' },
+        { nama: 'Box Custom Warna Polos', icon: '🎨', harga: 3000, desc: 'Satu warna sesuai pilihan' },
+        { nama: 'Box Custom Design Gambar', icon: '🖼️', harga: 4000, desc: 'Full custom artwork' },
+      ]
+    }
+  },
+
+  // ══════════ CUSTOM TUMBLER ══════════
+  {
+    id: 'CTR-01', category: 'drinkware',
+    productName: 'Custom Tumbler', variantName: 'Tumbler Stainless Steel',
+    bahan: 'Stainless Steel & Besi', ukuran: '5 x 15 cm, Ø5 cm', berat: '650 gr',
+    minOrder: 30, icon: '🥤',
+    warna: ['putih','merah','ungu','hijau'],
+    notes: ['Include tutup','Bagian dalam Stainless','BPA Free'],
+    hasBox: true,
+    harga: {
+      'Sablon 1 Sisi': { '1 Warna': 38000, '2 Warna': 40000 },
+      'Sablon 2 Sisi': { '1 Warna': 42000, '2 Warna': 44000 },
+      'Printing UV':   { '1 Sisi':  48000, '2 Sisi':  58000 },
+    },
+    customBox: {
+      ukuranBox: '7 x 5 x 18 cm',
+      opsi: [
+        { nama: 'Tanpa Box',           icon: '📦', harga: 0,    desc: '' },
+        { nama: 'Box Putih/Hitam',     icon: '🗃️', harga: 4000, desc: 'Polos putih atau hitam' },
+        { nama: 'Box Custom Warna Polos', icon: '🎨', harga: 5000, desc: 'Satu warna sesuai pilihan' },
+        { nama: 'Box Custom Design Gambar', icon: '🖼️', harga: 6000, desc: 'Full custom artwork' },
+      ]
+    }
+  },
+  {
+    id: 'CTR-02', category: 'drinkware',
+    productName: 'Custom Tumbler', variantName: 'Tumbler Stainless Premium',
+    bahan: 'Stainless Steel & Besi', ukuran: '5 x 15 cm, Ø6 cm', berat: '650 gr',
+    minOrder: 30, icon: '🥤',
+    warna: ['putih','merah','ungu','hijau','pink'],
+    notes: ['Include tutup','Bagian dalam Stainless','BPA Free'],
+    hasBox: true,
+    harga: {
+      'Sablon 1 Sisi': { '1 Warna': 67000, '2 Warna': 69000 },
+      'Sablon 2 Sisi': { '1 Warna': 71000, '2 Warna': 74000 },
+      'Printing UV':   { '1 Sisi':  87000, '2 Sisi':  97000 },
+    },
+    customBox: {
+      ukuranBox: '7 x 5 x 18 cm',
+      opsi: [
+        { nama: 'Tanpa Box',           icon: '📦', harga: 0,    desc: '' },
+        { nama: 'Box Putih/Hitam',     icon: '🗃️', harga: 4000, desc: 'Polos putih atau hitam' },
+        { nama: 'Box Custom Warna Polos', icon: '🎨', harga: 5000, desc: 'Satu warna sesuai pilihan' },
+        { nama: 'Box Custom Design Gambar', icon: '🖼️', harga: 6000, desc: 'Full custom artwork' },
+      ]
+    }
+  },
+  {
+    id: 'CTR-03', category: 'drinkware',
+    productName: 'Custom Tumbler', variantName: 'Tumbler Akrilik Vinyl',
+    bahan: 'Akrilik Vinyl', ukuran: '5 x 15 cm, Ø6 cm', berat: '650 gr',
+    minOrder: 30, icon: '🥤',
+    warna: ['putih','merah'],
+    notes: ['Include tutup','Bagian dalam Stainless','BPA Free'],
+    hasBox: true,
+    harga: {
+      'Sablon 1 Sisi': { '1 Warna': 98000,  '2 Warna': 100000 },
+      'Sablon 2 Sisi': { '1 Warna': 102000, '2 Warna': 104000 },
+      'Printing UV':   { '1 Sisi':  108000, '2 Sisi':  118000 },
+    },
+    customBox: {
+      ukuranBox: '7 x 5 x 18 cm',
+      opsi: [
+        { nama: 'Tanpa Box',           icon: '📦', harga: 0,    desc: '' },
+        { nama: 'Box Putih/Hitam',     icon: '🗃️', harga: 4000, desc: 'Polos putih atau hitam' },
+        { nama: 'Box Custom Warna Polos', icon: '🎨', harga: 5000, desc: 'Satu warna sesuai pilihan' },
+        { nama: 'Box Custom Design Gambar', icon: '🖼️', harga: 6000, desc: 'Full custom artwork' },
+      ]
+    }
+  },
+
+  // ══════════ PRODUK LAINNYA (format dasar, siap diisi detail) ══════════
+  { id:'CPY-01', category:'aksesoris', productName:'Custom Payung', variantName:'Payung Lipat', bahan:'Polyester', ukuran:'-', berat:'-', minOrder:50, icon:'☂️', warna:['hitam','merah','biru','hijau'], notes:['Tersedia berbagai ukuran'], hasBox:false, harga:{'Sablon 1 Sisi':{'1 Warna':25000,'2 Warna':28000}}, customBox:{ukuranBox:'-', opsi:[{nama:'Tanpa Box',icon:'📦',harga:0,desc:''}]} },
+  { id:'CTB-01', category:'tas', productName:'Custom Tote Bag', variantName:'Tote Bag Canvas', bahan:'Canvas', ukuran:'-', berat:'-', minOrder:30, icon:'👜', warna:['putih','hitam','hijau'], notes:['Tersedia berbagai ukuran'], hasBox:false, harga:{'Sablon 1 Sisi':{'1 Warna':15000,'2 Warna':18000}}, customBox:{ukuranBox:'-', opsi:[{nama:'Tanpa Box',icon:'📦',harga:0,desc:''}]} },
+  { id:'CSP-01', category:'tas', productName:'Custom Tas Spunbond', variantName:'Spunbond Standard', bahan:'Spunbond', ukuran:'-', berat:'-', minOrder:100, icon:'🛍️', warna:['putih','hitam','merah','hijau','biru'], notes:['Min. order 100 pcs'], hasBox:false, harga:{'Sablon 1 Sisi':{'1 Warna':8000,'2 Warna':10000}}, customBox:{ukuranBox:'-', opsi:[{nama:'Tanpa Box',icon:'📦',harga:0,desc:''}]} },
+  { id:'CBN-01', category:'aksesoris', productName:'Custom Bantal', variantName:'Bantal Printing', bahan:'Polyester', ukuran:'-', berat:'-', minOrder:25, icon:'🛋️', warna:['putih'], notes:['Full color printing'], hasBox:false, harga:{'Printing UV':{'1 Sisi':45000,'2 Sisi':55000}}, customBox:{ukuranBox:'-', opsi:[{nama:'Tanpa Box',icon:'📦',harga:0,desc:''}]} },
+  { id:'CBN-02', category:'aksesoris', productName:'Custom Boneka', variantName:'Boneka Custom', bahan:'Kain', ukuran:'-', berat:'-', minOrder:25, icon:'🧸', warna:['putih','kuning','hijau'], notes:['Custom bentuk & warna'], hasBox:false, harga:{'Sablon 1 Sisi':{'1 Warna':35000,'2 Warna':38000}}, customBox:{ukuranBox:'-', opsi:[{nama:'Tanpa Box',icon:'📦',harga:0,desc:''}]} },
+  { id:'CGB-01', category:'tas', productName:'Custom Goodie Bag', variantName:'Goodie Bag Non-Woven', bahan:'Non-Woven', ukuran:'-', berat:'-', minOrder:50, icon:'🎁', warna:['putih','hitam','merah'], notes:['Tersedia berbagai ukuran'], hasBox:false, harga:{'Sablon 1 Sisi':{'1 Warna':10000,'2 Warna':12000}}, customBox:{ukuranBox:'-', opsi:[{nama:'Tanpa Box',icon:'📦',harga:0,desc:''}]} },
+  { id:'CKP-01', category:'aksesoris', productName:'Custom Kipas Logo', variantName:'Kipas Kertas', bahan:'Kertas/Kain', ukuran:'-', berat:'-', minOrder:30, icon:'🌀', warna:['putih','hijau'], notes:['Sablon logo custom'], hasBox:false, harga:{'Sablon 1 Sisi':{'1 Warna':12000,'2 Warna':14000}}, customBox:{ukuranBox:'-', opsi:[{nama:'Tanpa Box',icon:'📦',harga:0,desc:''}]} },
+  { id:'CJH-01', category:'apparel', productName:'Custom Jas Hujan', variantName:'Jas Hujan Ponco', bahan:'PVC/Polyester', ukuran:'-', berat:'-', minOrder:30, icon:'🌧️', warna:['putih','hitam','merah'], notes:['Custom logo di dada/punggung'], hasBox:false, harga:{'Sablon 1 Sisi':{'1 Warna':55000,'2 Warna':60000}}, customBox:{ukuranBox:'-', opsi:[{nama:'Tanpa Box',icon:'📦',harga:0,desc:''}]} },
+  { id:'CKB-01', category:'apparel', productName:'Custom Kaos Bordir', variantName:'Kaos Cotton Combed Bordir', bahan:'Cotton Combed 30s', ukuran:'-', berat:'-', minOrder:30, icon:'👕', warna:['putih','hitam','abu','merah'], notes:['Bordir logo dada kiri'], hasBox:false, harga:{'Sablon 1 Sisi':{'1 Warna':65000,'2 Warna':70000}}, customBox:{ukuranBox:'-', opsi:[{nama:'Tanpa Box',icon:'📦',harga:0,desc:''}]} },
+  { id:'CTS-01', category:'apparel', productName:'Custom T-shirt Sablon', variantName:'Kaos Cotton Sablon', bahan:'Cotton Combed 30s', ukuran:'-', berat:'-', minOrder:30, icon:'🎽', warna:['putih','hitam','abu','merah'], notes:['Sablon plastisol/discharge'], hasBox:false, harga:{'Sablon 1 Sisi':{'1 Warna':40000,'2 Warna':45000},'Sablon 2 Sisi':{'1 Warna':50000,'2 Warna':55000}}, customBox:{ukuranBox:'-', opsi:[{nama:'Tanpa Box',icon:'📦',harga:0,desc:''}]} },
+  { id:'CTP-01', category:'apparel', productName:'Custom Topi Bordir', variantName:'Topi Baseball Bordir', bahan:'Cotton Twill', ukuran:'-', berat:'-', minOrder:30, icon:'🧢', warna:['hitam','putih','abu','merah'], notes:['Bordir logo di depan'], hasBox:false, harga:{'Sablon 1 Sisi':{'1 Warna':45000,'2 Warna':48000}}, customBox:{ukuranBox:'-', opsi:[{nama:'Tanpa Box',icon:'📦',harga:0,desc:''}]} },
+  { id:'CTR2-01', category:'tas', productName:'Custom Tas Ransel', variantName:'Ransel Custom Logo', bahan:'Polyester/Canvas', ukuran:'-', berat:'-', minOrder:30, icon:'🎒', warna:['hitam','abu','merah'], notes:['Custom logo bordir/sablon'], hasBox:false, harga:{'Sablon 1 Sisi':{'1 Warna':95000,'2 Warna':100000}}, customBox:{ukuranBox:'-', opsi:[{nama:'Tanpa Box',icon:'📦',harga:0,desc:''}]} },
+  { id:'CPB-01', category:'aksesoris', productName:'Custom Power Bank Logo', variantName:'Power Bank 10000mAh', bahan:'ABS Plastic', ukuran:'-', berat:'-', minOrder:30, icon:'🔋', warna:['putih','hitam'], notes:['Include kabel USB'], hasBox:true, harga:{'Printing UV':{'1 Sisi':85000,'2 Sisi':95000}}, customBox:{ukuranBox:'-', opsi:[{nama:'Tanpa Box',icon:'📦',harga:0,desc:''},{nama:'Box Custom',icon:'🎨',harga:5000,desc:''}]} },
+  { id:'CJM-01', category:'aksesoris', productName:'Custom Jam Meja', variantName:'Jam Meja Promosi', bahan:'ABS Plastic', ukuran:'-', berat:'-', minOrder:50, icon:'🕐', warna:['putih','hitam'], notes:['Custom logo di permukaan'], hasBox:true, harga:{'Printing UV':{'1 Sisi':55000,'2 Sisi':65000}}, customBox:{ukuranBox:'-', opsi:[{nama:'Tanpa Box',icon:'📦',harga:0,desc:''},{nama:'Box Custom',icon:'🎨',harga:4000,desc:''}]} },
+  { id:'CBP-01', category:'aksesoris', productName:'Custom Bolpen Logo', variantName:'Bolpen Metal Custom', bahan:'Metal/Plastik', ukuran:'-', berat:'-', minOrder:100, icon:'✒️', warna:['hitam','biru','merah','putih'], notes:['Min. order 100 pcs'], hasBox:false, harga:{'Sablon 1 Sisi':{'1 Warna':8000,'2 Warna':10000}}, customBox:{ukuranBox:'-', opsi:[{nama:'Tanpa Box',icon:'📦',harga:0,desc:''}]} },
+  { id:'CKC-01', category:'aksesoris', productName:'Custom Keychain', variantName:'Keychain Akrilik', bahan:'Akrilik', ukuran:'-', berat:'-', minOrder:50, icon:'🔑', warna:['putih','hitam'], notes:['Bisa full color print'], hasBox:false, harga:{'Printing UV':{'1 Sisi':12000,'2 Sisi':16000}}, customBox:{ukuranBox:'-', opsi:[{nama:'Tanpa Box',icon:'📦',harga:0,desc:''}]} },
+  { id:'CGK-01', category:'aksesoris', productName:'Custom Gantungan Kunci', variantName:'Gantungan Kunci Metal', bahan:'Zinc Alloy', ukuran:'-', berat:'-', minOrder:50, icon:'🗝️', warna:['hitam','abu'], notes:['Custom ukir/cetak logo'], hasBox:false, harga:{'Sablon 1 Sisi':{'1 Warna':15000,'2 Warna':18000}}, customBox:{ukuranBox:'-', opsi:[{nama:'Tanpa Box',icon:'📦',harga:0,desc:''}]} },
+  { id:'CTT-01', category:'aksesoris', productName:'Custom Tempat Tissue', variantName:'Tempat Tissue Sablon', bahan:'MDF/Kayu', ukuran:'-', berat:'-', minOrder:50, icon:'🧻', warna:['putih','hijau'], notes:['Sablon logo custom'], hasBox:false, harga:{'Sablon 1 Sisi':{'1 Warna':22000,'2 Warna':25000}}, customBox:{ukuranBox:'-', opsi:[{nama:'Tanpa Box',icon:'📦',harga:0,desc:''}]} },
+  { id:'CMD-01', category:'aksesoris', productName:'Custom Medali', variantName:'Medali Zinc Alloy', bahan:'Zinc Alloy', ukuran:'-', berat:'-', minOrder:50, icon:'🥇', warna:['kuning','abu','orange'], notes:['Include pita warna custom'], hasBox:false, harga:{'Sablon 1 Sisi':{'1 Warna':25000,'2 Warna':28000}}, customBox:{ukuranBox:'-', opsi:[{nama:'Tanpa Box',icon:'📦',harga:0,desc:''}]} },
+  { id:'CTH-01', category:'tas', productName:'Custom Thermo Bag Logo', variantName:'Thermo Bag Aluminium Foil', bahan:'Aluminium Foil', ukuran:'-', berat:'-', minOrder:100, icon:'🧊', warna:['hitam','abu','merah'], notes:['Min. order 100 pcs','Insulasi panas/dingin'], hasBox:false, harga:{'Sablon 1 Sisi':{'1 Warna':28000,'2 Warna':32000}}, customBox:{ukuranBox:'-', opsi:[{nama:'Tanpa Box',icon:'📦',harga:0,desc:''}]} },
+];
+
+// ══════════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════════
+let activeFilters = { color: [], price: '', box: '', cat: 'all' };
+let activeDetailId = null;
+let detailState = {};
+
+function fmt(n){ return 'Rp '+(n/1000).toFixed(0)+' rb'; }
+function minFmt(p){ const prices = Object.values(p.harga).flatMap(v=>Object.values(v)); return fmt(Math.min(...prices)); }
+
+// ══════════════════════════════════════════════
+//  RENDER GRID
+// ══════════════════════════════════════════════
+function renderGrid(){
+  let list = PRODUCTS.filter(p => {
+    if(activeFilters.cat !== 'all' && p.category !== activeFilters.cat) return false;
+    if(activeFilters.color.length){
+      if(!activeFilters.color.some(c => p.warna.includes(c))) return false;
+    }
+    if(activeFilters.price){
+      const [lo,hi] = activeFilters.price.split('-').map(Number);
+      const prices = Object.values(p.harga).flatMap(v=>Object.values(v));
+      const minP = Math.min(...prices);
+      if(minP < lo || minP > hi) return false;
+    }
+    if(activeFilters.box === 'yes' && !p.hasBox) return false;
+    if(activeFilters.box === 'no'  &&  p.hasBox) return false;
+    return true;
+  });
+
+  document.getElementById('productCount').textContent = list.length + ' produk';
+
+  if(list.length === 0){
+    document.getElementById('mainGrid').innerHTML = `<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">🔍</div><p>Tidak ada produk yang sesuai filter.</p></div>`;
+    return;
+  }
+
+  document.getElementById('mainGrid').innerHTML = list.map(p => {
+    const minPrice = minFmt(p);
+    const dots = p.warna.slice(0,5).map(w=>`<div class="color-dot" style="background:${COLOR_MAP[w]||'#ccc'};${w==='putih'?'border:1.5px solid #ccc':''}"></div>`).join('');
+    return `<div class="product-card" onclick="openDetail('${p.id}')">
+      <div class="product-img-wrap">
+        ${p.icon}
+        <div class="product-badge">${p.id}</div>
+        ${p.hasBox ? '<div class="box-badge">+Box</div>' : ''}
+      </div>
+      <div class="product-info">
+        <div class="product-code">${p.id}</div>
+        <div class="product-name">${p.variantName}</div>
+        <div class="color-dots">${dots}</div>
+        <div class="product-price">Mulai <strong>${minPrice}</strong></div>
+        <button class="btn-quote" onclick="event.stopPropagation();openDetail('${p.id}')">Lihat Detail & Quote</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════════
+//  FILTER
+// ══════════════════════════════════════════════
+function setCatFilter(cat, btn){
+  activeFilters.cat = cat;
+  document.querySelectorAll('.filter-row .filter-chip').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderGrid();
+}
+
+function openFilter(){ document.getElementById('filterOverlay').classList.add('open'); }
+function closeFilter(){ document.getElementById('filterOverlay').classList.remove('open'); }
+function closeFilterOutside(e){ if(e.target===document.getElementById('filterOverlay')) closeFilter(); }
+
+function toggleFilter(btn, type){
+  btn.classList.toggle('selected');
+  const val = btn.dataset.color || btn.dataset.price || btn.dataset.box;
+  if(type==='color'){
+    if(activeFilters.color.includes(val)) activeFilters.color = activeFilters.color.filter(c=>c!==val);
+    else activeFilters.color.push(val);
+  } else if(type==='price'){
+    document.querySelectorAll('[data-price]').forEach(b=>{ if(b!==btn) b.classList.remove('selected'); });
+    activeFilters.price = btn.classList.contains('selected') ? val : '';
+  } else if(type==='box'){
+    document.querySelectorAll('[data-box]').forEach(b=>{ if(b!==btn) b.classList.remove('selected'); });
+    activeFilters.box = btn.classList.contains('selected') ? val : '';
+  }
+}
+
+function resetFilter(){
+  activeFilters.color=[]; activeFilters.price=''; activeFilters.box='';
+  document.querySelectorAll('.filter-opt').forEach(b=>b.classList.remove('selected'));
+}
+
+function applyFilter(){ closeFilter(); renderGrid(); }
+
+// ══════════════════════════════════════════════
+//  DETAIL MODAL
+// ══════════════════════════════════════════════
+function openDetail(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  if(!p) return;
+  activeDetailId = id;
+  detailState[id] = detailState[id] || { warna: p.warna[0], box: 0, method: Object.keys(p.harga)[0] };
+
+  renderDetail(p);
+  document.getElementById('detailOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDetail(){
+  document.getElementById('detailOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function renderDetail(p){
+  const st = detailState[p.id];
+  const thumbs = p.warna.map(w=>`
+    <div class="thumb ${w===st.warna?'active':''}" onclick="selectDetailColor('${p.id}','${w}')"
+         style="background:${COLOR_MAP[w]||'#eee'};font-size:0;border-color:${w===st.warna?'var(--teal)':'var(--border)'}">
+      <span style="font-size:10px;color:${['putih','kuning'].includes(w)?'#333':'white'};font-weight:800">${w.charAt(0).toUpperCase()}</span>
+    </div>`).join('');
+
+  const priceHTML = Object.entries(p.harga).map(([method, opts])=>`
+    <div class="price-method">
+      <div class="price-method-head">🖨️ ${method}</div>
+      <div class="price-rows">
+        ${Object.entries(opts).map(([opt,price])=>`
+          <div class="price-row">
+            <span class="price-row-label">${opt}</span>
+            <span class="price-row-val"><em>${fmt(price)}</em>/pcs</span>
+          </div>`).join('')}
+      </div>
+    </div>`).join('');
+
+  const boxHTML = p.customBox.opsi.map((opt,i)=>`
+    <div class="box-opt ${st.box===i?'selected':''}" onclick="selectBox('${p.id}',${i})">
+      <div class="box-opt-left">
+        <div class="box-opt-icon">${opt.icon}</div>
+        <div>
+          <div class="box-opt-name">${opt.nama}</div>
+          ${opt.desc?`<div class="box-opt-desc">${opt.desc}</div>`:''}
+        </div>
+      </div>
+      <div class="box-opt-price">${opt.harga>0?'+ '+fmt(opt.harga):'Gratis'}</div>
+    </div>`).join('');
+
+  const boxSizeNote = p.customBox.ukuranBox !== '-' ? `<div class="box-size-note">📐 Ukuran box: <strong>${p.customBox.ukuranBox}</strong></div>` : '';
+
+  const waMsg = encodeURIComponent(`Halo 9warna, saya mau order:\nProduk: ${p.productName} - ${p.variantName}\nKode: ${p.id}\nWarna: ${st.warna}\nMin. Order: ${p.minOrder} pcs\n\nMohon info lebih lanjut. Terima kasih!`);
+
+  document.getElementById('detailModal').innerHTML = `
+    <div class="detail-nav">
+      <button class="btn-back" onclick="closeDetail()">←</button>
+      <div class="detail-nav-title">${p.productName}</div>
+      <a href="https://wa.me/628979797669?text=${waMsg}" target="_blank"><button class="detail-nav-wa">💬 WA</button></a>
+    </div>
+
+    <div class="detail-img-main" style="background:${COLOR_MAP[st.warna]||'#F8F8F8'}">
+      <span style="font-size:80px">${p.icon}</span>
+    </div>
+    <div class="detail-img-thumbs">${thumbs}</div>
+
+    <div class="detail-info">
+      <div class="detail-code">${p.id}</div>
+      <div class="detail-name">${p.productName} – ${p.variantName}</div>
+      <div class="detail-min">📦 Min. Order ${p.minOrder} pcs</div>
+
+      ${p.notes.length ? `<div class="notes-section"><h5>⚠️ Catatan Produk</h5><ul>${p.notes.map(n=>`<li>${n}</li>`).join('')}</ul></div>` : ''}
+
+      <div class="spec-list">
+        <div class="spec-row"><span class="spec-label">Kode</span><span class="spec-val">${p.id}</span></div>
+        <div class="spec-row"><span class="spec-label">Bahan</span><span class="spec-val">${p.bahan}</span></div>
+        <div class="spec-row"><span class="spec-label">Ukuran</span><span class="spec-val">${p.ukuran}</span></div>
+        <div class="spec-row"><span class="spec-label">Berat</span><span class="spec-val">${p.berat}</span></div>
+        <div class="spec-row"><span class="spec-label">Min. Order</span><span class="spec-val">${p.minOrder} pcs</span></div>
+      </div>
+
+      <div class="selector-section">
+        <div class="selector-title">Pilih Warna <span>Terpilih: ${st.warna.charAt(0).toUpperCase()+st.warna.slice(1)}</span></div>
+        <div class="color-selector">
+          ${p.warna.map(w=>`
+            <div class="color-btn ${w===st.warna?'active':''}" onclick="selectDetailColor('${p.id}','${w}')">
+              <div class="color-circle" style="background:${COLOR_MAP[w]||'#ccc'};${w==='putih'?'border:2px solid #ddd':''}"></div>
+              <span>${w.charAt(0).toUpperCase()+w.slice(1)}</span>
+            </div>`).join('')}
+        </div>
+      </div>
+
+      <div class="price-section">
+        <h4>💰 Harga Per Pcs</h4>
+        ${priceHTML}
+        <div style="font-size:11px;color:var(--text-light);margin-top:8px;padding:8px 10px;background:var(--bg-light);border-radius:8px;">
+          ℹ️ Harga belum termasuk biaya desain & ongkir. Harga dapat berubah sewaktu-waktu.
+        </div>
+      </div>
+
+      <div class="box-section">
+        <h4>📦 Custom Box <span style="font-size:11px;font-weight:500;color:var(--text-light)">(Opsional)</span></h4>
+        <div class="box-options">${boxHTML}</div>
+        ${boxSizeNote}
+      </div>
+    </div>
+
+    <div style="height:80px"></div>
+    <div class="cta-sticky">
+      <a href="https://wa.me/628979797669?text=${waMsg}" target="_blank" style="flex:1">
+        <button class="btn-add-quote" style="width:100%">Add To Quote</button>
+      </a>
+      <a href="https://wa.me/628979797669?text=${waMsg}" target="_blank" style="flex:1">
+        <button class="btn-wa-order">💬 Order via WA</button>
+      </a>
+    </div>`;
+}
+
+function selectDetailColor(id, warna){
+  detailState[id].warna = warna;
+  const p = PRODUCTS.find(x=>x.id===id);
+  renderDetail(p);
+}
+
+function selectBox(id, idx){
+  detailState[id].box = idx;
+  const p = PRODUCTS.find(x=>x.id===id);
+  renderDetail(p);
+}
+
+// ══════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════
+renderGrid();
+</script>
+</body>
+</html>
